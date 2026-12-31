@@ -541,7 +541,22 @@ addEventListener('resize', () => {
   layoutDots();
   schedule();
 });
-document.fonts.load('800 100px Bricolage').finally(() => {
+
+// La presentación se salta con cualquier toque, tecla o desplazamiento.
+const introDone = new Promise((resolve) => {
+  const root = document.documentElement;
+  if (!root.classList.contains('intro-on')) { resolve(); return; }
+  const skips = ['pointerdown', 'keydown', 'wheel', 'touchmove'];
+  const finish = () => {
+    skips.forEach((name) => removeEventListener(name, finish));
+    root.classList.remove('intro-on');
+    resolve();
+  };
+  skips.forEach((name) => addEventListener(name, finish, { passive: true }));
+  $('#opening').addEventListener('animationend', (event) => { if (event.animationName === 'intro-out') finish(); });
+  setTimeout(finish, 2600);
+});
+Promise.allSettled([introDone, document.fonts.load('800 100px Bricolage')]).then(() => {
   layoutDots();
   schedule();
 });

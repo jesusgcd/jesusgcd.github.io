@@ -44,6 +44,21 @@ button { font: inherit; color: inherit; cursor: pointer; touch-action: manipulat
 .skip { position: absolute; left: -99rem; }
 .skip:focus { left: 1rem; top: 1rem; padding: .5rem 1rem; background: #fff; color: var(--navy); z-index: 10; }
 
+/* Presentación: dura 1,8 s */
+.opening { display: none; }
+.intro-on .opening { position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; overflow: hidden; background: var(--navy); color: #fff; animation: intro-out .3s 1.5s ease-in both; }
+.opening p { display: grid; grid-template-columns: max-content 0fr max-content; justify-content: center; max-width: none; font-size: clamp(1.75rem, 7.4vw, 5rem); line-height: 1.3; font-weight: 800; letter-spacing: -.03em; animation: intro-open .6s .3s cubic-bezier(.7, 0, .15, 1) forwards; }
+.opening span { display: grid; justify-content: center; overflow: hidden; min-width: 0; }
+.opening i { display: block; font-style: normal; white-space: nowrap; padding-inline: .22em; animation: intro-fade .2s 1.3s ease-in forwards; }
+.opening b { color: var(--aqua); animation: intro-in .25s ease-out both, intro-left .45s 1.3s ease-in forwards; }
+.opening b:last-child { animation-name: intro-in, intro-right; }
+@keyframes intro-in { from { opacity: 0; scale: .6; } }
+@keyframes intro-open { to { grid-template-columns: max-content 1fr max-content; } }
+@keyframes intro-left { to { translate: -60vw; } }
+@keyframes intro-right { to { translate: 60vw; } }
+@keyframes intro-fade { to { opacity: 0; } }
+@keyframes intro-out { to { opacity: 0; visibility: hidden; } }
+
 /* Barra */
 .bar { position: sticky; top: 0; z-index: 5; background: var(--navy); color: #fff; }
 .bar :focus-visible, .hero :focus-visible, .end :focus-visible, .mock :focus-visible { outline-color: var(--aqua); }
