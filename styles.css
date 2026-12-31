@@ -84,6 +84,7 @@ html:not(.js) .dots-info { display: none; }
 .hero-in a { pointer-events: auto; }
 h1 { font-size: clamp(3.25rem, 9vw, 6rem); line-height: .95; font-weight: 800; letter-spacing: -.035em; max-width: 7ch; }
 .role { font-size: 1.5rem; font-weight: 600; color: var(--aqua); margin-top: 1.5rem; }
+.focus { font-size: 1.125rem; font-weight: 600; margin-top: .2rem; }
 .intro { font-size: 1.125rem; margin-top: .75rem; max-width: 46ch; }
 .actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
 .btn { display: inline-block; padding: .7rem 1.25rem; border: 1.5px solid #6f8aa2; border-radius: .4rem; background: none; color: #fff; font-weight: 600; text-decoration: none; }

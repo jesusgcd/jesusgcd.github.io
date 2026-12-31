@@ -223,7 +223,7 @@ const translatable = $$('[data-t]').map((element) => [element, element.textConte
 function setLanguage(next) {
   lang = next;
   document.documentElement.lang = lang;
-  document.title = tr({ es: 'Jesús Cordero Díaz, desarrollador full stack', en: 'Jesús Cordero Díaz, full stack developer' });
+  document.title = tr({ es: 'Jesús Cordero Díaz, ingeniero en computación', en: 'Jesús Cordero Díaz, computer engineer' });
   translatable.forEach(([element, spanish]) => {
     element.textContent = lang === 'en' ? EN[element.dataset.t] : spanish;
   });
