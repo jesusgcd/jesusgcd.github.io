@@ -59,8 +59,12 @@ html:not(.js) #nav { display: block; position: static; }
 html:not(.js) :is(.menu-btn, .lang) { display: none; }
 
 /* Inicio */
-.hero { position: relative; overflow: hidden; background: var(--navy); color: #fff; padding: 3.5rem 0 15rem; }
-#dots { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hero { position: relative; overflow: hidden; background: var(--navy); color: #fff; padding: 3.5rem 0 17.5rem; }
+#dots { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: manipulation; }
+.dots-info { position: absolute; z-index: 1; left: 1.25rem; right: 1.25rem; bottom: .75rem; display: flex; align-items: center; justify-content: space-between; min-height: 2.75rem; pointer-events: none; }
+#dots-name { font-size: 1.125rem; font-weight: 600; }
+#dots-pause { pointer-events: auto; background: none; border: 0; padding: .5rem 0; color: #b9c9d7; text-decoration: underline; text-underline-offset: .2em; }
+html:not(.js) .dots-info { display: none; }
 .hero-in { position: relative; pointer-events: none; }
 .hero-in a { pointer-events: auto; }
 h1 { font-size: clamp(3.25rem, 9vw, 6rem); line-height: .95; font-weight: 800; letter-spacing: -.035em; max-width: 7ch; }
@@ -194,6 +198,7 @@ summary:hover strong { color: var(--accent); }
   .menu-btn { display: none; }
   #nav { display: flex; gap: 1.5rem; position: static; padding: 0; margin-right: 1rem; }
   .hero { padding-block: 6.5rem; }
+  .dots-info { left: 60%; right: 5%; bottom: 6%; }
   main > section:not(.hero) { padding-block: 6.5rem; }
   .cols { grid-template-columns: repeat(3, 1fr); gap: 2.5rem; }
   .flow { padding: 2.25rem; }
