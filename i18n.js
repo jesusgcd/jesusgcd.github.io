@@ -12,6 +12,7 @@ const EN = {
   'hero.intro': 'I build web systems end to end and turn manual work into processes that run on their own. I am a computer engineer, graduated from the Instituto Tecnológico de Costa Rica.',
   'hero.cv': 'Download CV',
   'hero.contact': 'Contact me',
+  'hero.github': 'View GitHub',
   'pr.title': 'From a month of manual work to minutes',
   'pr.sub': 'My professional internship, from July 2025 to February 2026, at the',
   'pr.h1': 'The problem',
