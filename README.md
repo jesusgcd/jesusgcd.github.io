@@ -16,3 +16,7 @@ Abrir `index.html` en el navegador.
 - `script.js`: animaciones y partes interactivas
 - `cv/`: currículum en español e inglés
 - `fonts/`: tipografía Bricolage Grotesque (licencia SIL OFL)
+
+## Al publicar cambios
+
+Subir el número de `?v=` en `index.html` cuando cambien `styles.css`, `i18n.js` o `script.js`. Así el navegador no muestra la versión guardada.
