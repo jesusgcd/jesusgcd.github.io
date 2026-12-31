@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jesús Cordero Díaz, desarrollador full stack</title>
+  <meta name="description" content="Ingeniero en computación en Costa Rica. Desarrollo full stack y automatización de procesos.">
+  <meta property="og:title" content="Jesús Cordero Díaz, desarrollador full stack">
+  <meta property="og:description" content="Desarrollo full stack y automatización de procesos, desde Costa Rica.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://jesusgcd.github.io/">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%2312263a'/%3E%3Ctext x='16' y='22' font-family='sans-serif' font-size='16' font-weight='700' fill='%2334d1c6' text-anchor='middle'%3EJC%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip" href="#contenido" data-t="skip">Ir al contenido</a>
+
+  <header class="bar">
+    <div class="wrap bar-in">
+      <a class="brand" href="#inicio">Jesús Cordero</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="nav" data-t="menu">Menú</button>
+      <nav id="nav" aria-label="Principal">
+        <a href="#practica" data-t="nav.practica">Práctica</a>
+        <a href="#proyectos" data-t="nav.proyectos">Proyectos</a>
+        <a href="#experiencia" data-t="nav.experiencia">Experiencia</a>
+        <a href="#habilidades" data-t="nav.habilidades">Habilidades</a>
+        <a href="#contacto" data-t="nav.contacto">Contacto</a>
+      </nav>
+      <button class="lang" id="lang" type="button" lang="en">English</button>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio">
+      <canvas id="dots" aria-hidden="true"></canvas>
+      <div class="wrap hero-in">
+        <h1>Jesús Cordero Díaz</h1>
+        <p class="role" data-t="hero.role">Desarrollador full stack</p>
+        <p class="intro" data-t="hero.intro">Construyo sistemas web de principio a fin y convierto trabajo manual en procesos que corren solos. Soy ingeniero en computación, graduado del Instituto Tecnológico de Costa Rica.</p>
+        <div class="actions">
+          <a class="btn primary" id="cv" href="cv/Jesus_Cordero_Diaz_CV_Desarrollador_de_Software.pdf" download data-t="hero.cv">Descargar CV</a>
+          <a class="btn" href="#contacto" data-t="hero.contact">Contactarme</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="practica">
+      <div class="wrap">
+        <h2 data-t="pr.title">De un mes de trabajo manual a minutos</h2>
+        <p class="sub"><span data-t="pr.sub">Mi práctica profesional, de julio de 2025 a febrero de 2026, en el</span> <span lang="es">Centro Nacional de Detección Temprana de Cáncer Gástrico (Proyecto de Extensión TEC-CCSS)</span>.</p>
+
+        <div class="cols">
+          <div>
+            <h3 data-t="pr.h1">El problema</h3>
+            <p data-t="pr.p1">Los datos de un programa de tamizaje llegaban en archivos de Excel y CSV, y había que ordenarlos a mano antes de poder usarlos.</p>
+          </div>
+          <div>
+            <h3 data-t="pr.h2">Lo que construí</h3>
+            <p data-t="pr.p2">Como único desarrollador, un sistema web para captar y gestionar pacientes: desde los requerimientos y la base de datos hasta la interfaz, las pruebas y la configuración con Docker.</p>
+          </div>
+          <div>
+            <h3 data-t="pr.h3">Cómo se protege</h3>
+            <p data-t="pr.p3">Con inicio de sesión, permisos según el rol de cada persona y validación de todo lo que entra al sistema.</p>
+          </div>
+        </div>
+
+        <div class="compare" id="compare">
+          <p><span data-t="pr.before">Antes: hasta un mes, a mano</span></p>
+          <div class="track"><i class="long"></i></div>
+          <p><span data-t="pr.after">Con el sistema: minutos</span></p>
+          <div class="track"><i class="short"></i></div>
+        </div>
+
+        <div class="flow" id="flow">
+          <div class="flow-head">
+            <h3 data-t="fl.title">El recorrido de los datos</h3>
+            <p data-t="fl.note">Toque cada paso. Es una versión simplificada con datos inventados.</p>
+          </div>
+          <ol class="steps" id="steps">
+            <li><button type="button"><b>1</b><span data-t="fl.s1">Carga</span></button></li>
+            <li><button type="button"><b>2</b><span data-t="fl.s2">Depuración</span></button></li>
+            <li><button type="button"><b>3</b><span data-t="fl.s3">Normalización</span></button></li>
+            <li><button type="button"><b>4</b><span data-t="fl.s4">Deduplicación</span></button></li>
+            <li><button type="button"><b>5</b><span data-t="fl.s5">Uso</span></button></li>
+          </ol>
+          <div class="flow-body">
+            <div aria-live="polite">
+              <p class="step-name" id="step-name"></p>
+              <p id="step-text"></p>
+              <p class="count"><strong id="count"></strong> <span id="count-label"></span></p>
+            </div>
+            <ul class="records" id="records"></ul>
+          </div>
+        </div>
+
+        <p class="stack"><strong data-t="stack">Tecnologías</strong> Angular, Node.js, Express, PostgreSQL, Docker, GitHub Actions, Metabase</p>
+      </div>
+    </section>
+
+    <section id="proyectos">
+      <div class="wrap">
+        <h2 data-t="nav.proyectos">Proyectos</h2>
+
+        <article class="project">
+          <div data-reveal>
+            <h3>Fundora</h3>
+            <p class="state dev" data-t="fu.state">En desarrollo</p>
+            <p class="big" data-t="fu.big">Una app gratuita de finanzas personales para que el salario alcance hasta fin de mes.</p>
+            <p data-t="fu.why">La estoy creando porque las buenas hojas de cálculo de finanzas suelen ser de pago, no avisan de nada y son incómodas en el teléfono.</p>
+            <ul>
+              <li data-t="fu.l1">Repartirá el dinero entre cuentas y metas de ahorro.</li>
+              <li data-t="fu.l2">Mostrará los gastos fijos siete días antes de su fecha límite.</li>
+              <li data-t="fu.l3">Bloqueará cualquier pago que deje el saldo en negativo.</li>
+            </ul>
+            <p class="stack"><strong data-t="stack">Tecnologías</strong> React, Tailwind CSS, Express, Prisma, PostgreSQL, Vercel, Supabase</p>
+            <p class="private" data-t="fu.private">El repositorio es privado por ahora. Será público cuando haya una versión funcional.</p>
+          </div>
+
+          <div class="mock-wrap" data-reveal>
+            <div class="mock" role="group" aria-label="Fundora">
+              <p class="mock-label" data-t="mk.account">Cuenta principal</p>
+              <p class="mock-total" id="mk-total">₡85 000</p>
+              <div class="mock-item" id="mk-internet">
+                <div><p>Internet</p><small data-t="mk.due">Vence en 5 días</small></div>
+                <span>₡25 000</span>
+                <button type="button" id="pay-ok"></button>
+              </div>
+              <div class="mock-item" id="mk-console">
+                <div><p data-t="mk.console">Consola nueva</p><small data-t="mk.once">Compra única</small></div>
+                <span>₡300 000</span>
+                <button type="button" id="pay-no"></button>
+              </div>
+              <p class="mock-msg" id="mk-msg" role="status"></p>
+            </div>
+            <p class="caption" data-t="mk.caption">Pantalla ilustrativa. Pruebe a pagar los dos.</p>
+          </div>
+        </article>
+
+        <article class="project vet">
+          <div data-reveal>
+            <h3 data-t="ve.title">Sistema de gestión para una clínica veterinaria</h3>
+            <p class="state live" data-t="ve.state">En uso en la clínica</p>
+            <p class="big" data-t="ve.big">Reemplazó los expedientes en papel y las hojas de Excel de la clínica.</p>
+          </div>
+          <div data-reveal>
+            <p data-t="ve.p1">Lideré técnicamente a un equipo de 5 desarrolladores. Empezó como proyecto universitario y decidimos seguir por nuestra cuenta hasta dejar una versión estable.</p>
+            <p data-t="ve.p2">Incluye expedientes clínicos, citas e inventario, con permisos distintos para administración, veterinarios y recepción.</p>
+            <p class="stack"><strong data-t="stack">Tecnologías</strong> ASP.NET Core, Angular, PostgreSQL, xUnit, GitHub Actions</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="band" id="experiencia">
+      <div class="wrap">
+        <h2 data-t="nav.experiencia">Experiencia</h2>
+        <ol class="timeline" id="timeline">
+          <li>
+            <details open>
+              <summary><span class="when" data-t="ex1.when">Desde octubre de 2026</span><span class="job"><strong data-t="ex1.job">Técnico de soporte de TI, cobertura regional</strong><span data-t="ex1.org">Map Soluciones, por servicios profesionales</span></span></summary>
+              <ul>
+                <li data-t="ex1.a">Atiendo incidentes en EBAIS y áreas de salud de la Caja Costarricense de Seguro Social cuando el técnico asignado no está disponible.</li>
+                <li data-t="ex1.b">Diagnostico equipos, verifico la conectividad y gestiono accesos y carpetas compartidas.</li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="when" data-t="ex2.when">Julio de 2025 a febrero de 2026</span><span class="job"><strong data-t="hero.role">Desarrollador full stack</strong><span lang="es">Centro Nacional de Detección Temprana de Cáncer Gástrico</span></span></summary>
+              <p><a href="#practica" data-t="ex2.link">Ver el detalle de la práctica</a></p>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="when" data-t="ex3.when">Julio de 2024 a julio de 2025</span><span class="job"><strong data-t="ex3.job">Asistente de laboratorio experimental</strong><span lang="es">Instituto Tecnológico de Costa Rica</span></span></summary>
+              <ul>
+                <li data-t="ex3.a">Automaticé en Python la limpieza de resultados de experimentos: de 3 horas a 30 minutos.</li>
+                <li data-t="ex3.b">Construí tableros en Power BI y Tableau para seguir las métricas principales.</li>
+                <li data-t="ex3.c">Escribí manuales y scripts reutilizables para quienes se incorporaban.</li>
+              </ul>
+            </details>
+          </li>
+          <li>
+            <details>
+              <summary><span class="when" data-t="ex4.when">Julio de 2023 a diciembre de 2024</span><span class="job"><strong data-t="ex4.job">Operador del Laboratorio Inter-Institucional de Cómputo</strong><span lang="es">Instituto Tecnológico de Costa Rica</span></span></summary>
+              <ul>
+                <li data-t="ex4.a">Gestioné más de 200 tiquetes de soporte en Jira.</li>
+                <li data-t="ex4.b">Di mantenimiento a 30 equipos con Linux y 15 con Windows.</li>
+                <li data-t="ex4.c">Coordiné la rotación de operadores y preparé tutoriales para nuevos técnicos.</li>
+              </ul>
+            </details>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="habilidades">
+      <div class="wrap">
+        <h2 data-t="nav.habilidades">Habilidades</h2>
+        <p class="sub" data-t="sk.sub">Toque una para ver dónde la he usado.</p>
+        <div id="skills"></div>
+      </div>
+    </section>
+
+    <section class="end" id="contacto">
+      <div class="wrap end-in">
+        <div>
+          <h2 data-t="ed.title">Educación</h2>
+          <p class="degree" data-t="ed.degree">Bachillerato en Ingeniería en Computación</p>
+          <p><span lang="es">Instituto Tecnológico de Costa Rica</span>, <span data-t="ed.years">2020 a 2026</span></p>
+          <p data-t="ed.langs">Español nativo, inglés B2</p>
+        </div>
+        <div>
+          <h2 data-t="nav.contacto">Contacto</h2>
+          <p data-t="ct.p">¿Una vacante, un proyecto o una pregunta? Escríbame.</p>
+          <p><a class="mail" href="mailto:jesusg.corderodiaz@gmail.com">jesusg.corderodiaz@gmail.com</a></p>
+          <div class="actions">
+            <button class="btn primary" id="copy" type="button"></button>
+            <a class="btn" href="https://linkedin.com/in/jesuscorderodiaz">LinkedIn</a>
+            <a class="btn" href="https://github.com/jesusgcd">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="i18n.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

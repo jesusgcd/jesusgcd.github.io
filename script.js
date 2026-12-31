@@ -1,0 +1,363 @@
+const $ = (selector) => document.querySelector(selector);
+const $$ = (selector) => [...document.querySelectorAll(selector)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let lang = 'es';
+
+/** Elige el texto según el idioma activo: tr({ es: '…', en: '…' }) */
+const tr = (text) => text[lang];
+
+/** Ejecuta fn una sola vez, cuando el elemento entra en pantalla. */
+function onVisible(element, fn, threshold = 0.35) {
+  const observer = new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    fn();
+  }, { threshold });
+  observer.observe(element);
+}
+
+/* ---------- Recorrido de los datos ---------- */
+
+// Cada registro: [cargado, depurado, normalizado, ¿repetido?]. null = se descarta.
+const RECORDS = [
+  ['  alajuela ', 'alajuela', 'Alajuela', false],
+  ['San Jose', 'San Jose', 'San José', false],
+  ['ALAJUELA;', 'ALAJUELA', 'Alajuela', true],
+  ['---', null, null, false],
+  ['   liberia,', 'liberia', 'Liberia', false],
+  ['SAN JOSÉ.', 'SAN JOSÉ', 'San José', true],
+  ['Sta. Cruz', 'Sta. Cruz', 'Santa Cruz', false],
+  ['Liberia', 'Liberia', 'Liberia', true],
+];
+const STEPS = [
+  { es: 'Los archivos entran tal como vienen, con espacios de más, símbolos y filas sin datos.',
+    en: 'Files come in as they are, with extra spaces, symbols and rows without data.' },
+  { es: 'Se quitan los espacios y símbolos sobrantes, y se descartan las filas sin datos.',
+    en: 'Extra spaces and symbols are removed, and rows without data are discarded.' },
+  { es: 'Todo pasa a escribirse igual: mayúsculas, tildes y abreviaturas.',
+    en: 'Everything is written the same way: capitals, accents and abbreviations.' },
+  { es: 'Ya escritos igual, los repetidos se reconocen y queda uno solo.',
+    en: 'Now that they match, repeated records are recognized and only one stays.' },
+  { es: 'Los registros quedan en la base de datos, listos para la gestión y los reportes.',
+    en: 'Records are stored in the database, ready for management and reports.' },
+];
+
+const recordItems = RECORDS.map(() => {
+  const item = document.createElement('li');
+  item.append(document.createElement('span'));
+  $('#records').append(item);
+  return item;
+});
+const stepButtons = $$('#steps button');
+let step = 0;
+let autoplay;
+
+function renderStep() {
+  let left = 0;
+  RECORDS.forEach(([loaded, cleaned, normalized, repeated], i) => {
+    const gone = (step >= 1 && cleaned === null) || (step >= 3 && repeated);
+    if (!gone) left += 1;
+    const item = recordItems[i];
+    item.classList.toggle('gone', gone);
+    item.classList.toggle('dup', step === 2 && repeated);
+    item.classList.toggle('ready', step === 4 && !gone);
+    item.setAttribute('aria-hidden', String(gone));
+    item.firstChild.textContent = [loaded, cleaned, normalized][Math.min(step, 2)] ?? loaded;
+  });
+  stepButtons.forEach((button, i) => {
+    button.classList.toggle('done', i <= step);
+    if (i === step) button.setAttribute('aria-current', 'step');
+    else button.removeAttribute('aria-current');
+  });
+  $('#steps').style.setProperty('--progress', step / (STEPS.length - 1));
+  $('#step-name').textContent = stepButtons[step].querySelector('span').textContent;
+  $('#step-text').textContent = tr(STEPS[step]);
+  $('#count').textContent = left;
+  $('#count-label').textContent = tr({ es: 'registros', en: 'records' });
+}
+
+stepButtons.forEach((button, i) => button.addEventListener('click', () => {
+  clearInterval(autoplay);
+  step = i;
+  renderStep();
+}));
+if (!calm) {
+  onVisible($('#flow'), () => {
+    autoplay = setInterval(() => {
+      step += 1;
+      renderStep();
+      if (step === STEPS.length - 1) clearInterval(autoplay);
+    }, 2200);
+  }, 0.5);
+}
+onVisible($('#compare'), () => $('#compare').classList.add('in'));
+
+/* ---------- Pantalla ilustrativa de Fundora ---------- */
+
+let paid = false;
+let message = null;
+
+function renderMock() {
+  $('#mk-total').textContent = paid ? '₡60 000' : '₡85 000';
+  $('#mk-internet').classList.toggle('paid', paid);
+  $('#pay-ok').textContent = paid ? tr({ es: 'Deshacer', en: 'Undo' }) : tr({ es: 'Pagar', en: 'Pay' });
+  $('#pay-no').textContent = tr({ es: 'Pagar', en: 'Pay' });
+  $('#mk-msg').textContent = message ? tr(message) : '';
+}
+$('#pay-ok').addEventListener('click', () => {
+  paid = !paid;
+  message = paid
+    ? { es: 'Internet pagado. Se descontó de la cuenta.', en: 'Internet paid. It was deducted from the account.' }
+    : { es: 'Pago deshecho. El dinero volvió a la cuenta.', en: 'Payment undone. The money is back in the account.' };
+  renderMock();
+});
+$('#pay-no').addEventListener('click', () => {
+  message = { es: 'Pago bloqueado: dejaría el saldo en negativo.', en: 'Payment blocked: it would leave a negative balance.' };
+  renderMock();
+  if (!calm) {
+    $('#mk-console').animate(
+      [0, -6, 6, -4, 4, 0].map((x) => ({ transform: `translateX(${x}px)` })), 320);
+  }
+});
+
+/* ---------- Habilidades ---------- */
+
+const CENTER = { es: 'la práctica en el CNDTCG', en: 'the CNDTCG internship' };
+const VET = { es: 'el sistema de la veterinaria', en: 'the veterinary system' };
+const LAB = { es: 'el laboratorio experimental del TEC', en: 'the TEC experimental laboratory' };
+const OPERATOR = { es: 'el laboratorio de cómputo del TEC', en: 'the TEC computing laboratory' };
+const SUPPORT = { es: 'el soporte de TI', en: 'IT support' };
+const STUDIES = { es: 'proyectos de la carrera', en: 'university projects' };
+const FUNDORA = { es: 'Fundora', en: 'Fundora' };
+
+const SKILLS = [
+  [{ es: 'Lenguajes', en: 'Languages' }, {
+    TypeScript: [CENTER, VET], JavaScript: [CENTER, FUNDORA], Python: [LAB, STUDIES],
+    'C#': [VET, STUDIES], Java: [STUDIES], C: [STUDIES], 'C++': [STUDIES] }],
+  [{ es: 'Interfaz', en: 'Frontend' }, {
+    Angular: [CENTER, VET], React: [FUNDORA], 'Tailwind CSS': [FUNDORA] }],
+  [{ es: 'Servidor', en: 'Backend' }, {
+    'Express.js': [CENTER, FUNDORA], '.NET Core': [VET, STUDIES], 'Spring Boot': [STUDIES], 'APIs REST': [CENTER, VET, FUNDORA] }],
+  [{ es: 'Bases de datos', en: 'Databases' }, {
+    PostgreSQL: [CENTER, VET, FUNDORA], MySQL: [LAB], MongoDB: [STUDIES], Firebase: [STUDIES] }],
+  [{ es: 'Infraestructura', en: 'Infrastructure' }, {
+    Docker: [CENTER, FUNDORA], 'GitHub Actions': [CENTER, VET, FUNDORA], PowerShell: [CENTER, VET, SUPPORT],
+    Linux: [OPERATOR, STUDIES], Azure: [STUDIES] }],
+  [{ es: 'Datos', en: 'Data' }, {
+    Pandas: [LAB], 'Power BI': [LAB], Tableau: [LAB], Metabase: [CENTER] }],
+  [{ es: 'Calidad y equipo', en: 'Quality and teamwork' }, {
+    Postman: [CENTER], Jest: [CENTER], xUnit: [VET], Jira: [CENTER, OPERATOR], Scrum: [CENTER, VET] }],
+];
+let openSkill = 'PostgreSQL';
+
+const displayName = (name) => (name === 'APIs REST' ? tr({ es: name, en: 'REST APIs' }) : name);
+function joinPlaces(places) {
+  return new Intl.ListFormat(lang, { type: 'conjunction' }).format(places.map(tr));
+}
+function renderSkills() {
+  $('#skills').replaceChildren(...SKILLS.map(([group, skills]) => {
+    const row = document.createElement('div');
+    row.className = 'skill-row';
+    const title = document.createElement('h3');
+    title.textContent = tr(group);
+    const chips = document.createElement('div');
+    chips.className = 'chips';
+    for (const name of Object.keys(skills)) {
+      const chip = document.createElement('button');
+      chip.type = 'button';
+      chip.textContent = displayName(name);
+      chip.dataset.skill = name;
+      chip.addEventListener('click', () => { openSkill = openSkill === name ? null : name; updateSkills(); });
+      chips.append(chip);
+    }
+    const where = document.createElement('p');
+    where.className = 'where';
+    where.setAttribute('aria-live', 'polite');
+    chips.append(where);
+    row.append(title, chips);
+    return row;
+  }));
+  updateSkills();
+}
+function updateSkills() {
+  $$('.skill-row').forEach((row, i) => {
+    const skills = SKILLS[i][1];
+    row.querySelectorAll('button').forEach((chip) =>
+      chip.setAttribute('aria-pressed', String(chip.dataset.skill === openSkill)));
+    const where = row.querySelector('.where');
+    where.textContent = openSkill in skills
+      ? `${displayName(openSkill)}: ${tr({ es: 'lo he usado en', en: 'used in' })} ${joinPlaces(skills[openSkill])}.`
+      : '';
+  });
+}
+
+/* ---------- Contacto ---------- */
+
+const EMAIL = 'jesusg.corderodiaz@gmail.com';
+let copied = false;
+const renderCopy = () => {
+  $('#copy').textContent = copied
+    ? tr({ es: 'Correo copiado', en: 'Email copied' })
+    : tr({ es: 'Copiar correo', en: 'Copy email' });
+};
+$('#copy').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(EMAIL);
+  } catch {
+    location.href = `mailto:${EMAIL}`;
+    return;
+  }
+  copied = true;
+  renderCopy();
+  setTimeout(() => { copied = false; renderCopy(); }, 2000);
+});
+
+/* ---------- Idioma ---------- */
+
+const CV = {
+  es: 'cv/Jesus_Cordero_Diaz_CV_Desarrollador_de_Software.pdf',
+  en: 'cv/Jesus_Cordero_Diaz_CV_Software_Developer.pdf',
+};
+const translatable = $$('[data-t]').map((element) => [element, element.textContent]);
+
+function setLanguage(next) {
+  lang = next;
+  document.documentElement.lang = lang;
+  document.title = tr({ es: 'Jesús Cordero Díaz, desarrollador full stack', en: 'Jesús Cordero Díaz, full stack developer' });
+  translatable.forEach(([element, spanish]) => {
+    element.textContent = lang === 'en' ? EN[element.dataset.t] : spanish;
+  });
+  $('#lang').textContent = tr({ es: 'English', en: 'Español' });
+  $('#lang').lang = lang === 'es' ? 'en' : 'es';
+  $('#cv').href = CV[lang];
+  renderStep();
+  renderMock();
+  renderSkills();
+  renderCopy();
+}
+$('#lang').addEventListener('click', () => {
+  setLanguage(lang === 'es' ? 'en' : 'es');
+  try { localStorage.setItem('lang', lang); } catch { /* sin almacenamiento */ }
+});
+let saved = null;
+try { saved = localStorage.getItem('lang'); } catch { /* sin almacenamiento */ }
+setLanguage(saved === 'en' ? 'en' : 'es');
+
+/* ---------- Menú y sección actual ---------- */
+
+const toggleMenu = (open) => {
+  $('#nav').classList.toggle('open', open);
+  $('#menu-btn').setAttribute('aria-expanded', String(open));
+};
+$('#menu-btn').addEventListener('click', () => toggleMenu(!$('#nav').classList.contains('open')));
+$('#nav').addEventListener('click', () => toggleMenu(false));
+document.addEventListener('keydown', (event) => { if (event.key === 'Escape') toggleMenu(false); });
+
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    const link = $(`#nav a[href="#${entry.target.id}"]`);
+    if (link) link.classList.toggle('current', entry.isIntersecting);
+  });
+}, { rootMargin: '-45% 0px -54% 0px' });
+$$('main > section').forEach((section) => sectionObserver.observe(section));
+
+$$('[data-reveal]').forEach((element) => onVisible(element, () => element.classList.add('in'), 0.12));
+onVisible($('#timeline'), () => $('#timeline').classList.add('in'), 0.15);
+
+/* ---------- Puntos del inicio: del desorden al orden ---------- */
+
+const canvas = $('#dots');
+const ctx = canvas.getContext('2d');
+let dots = [];
+let pointer = null;
+let frame = null;
+
+function layoutDots() {
+  const { width, height } = canvas.getBoundingClientRect();
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  canvas.width = width * ratio;
+  canvas.height = height * ratio;
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+  const wide = width > 832;
+  const gap = wide ? 34 : 26;
+  const area = wide
+    ? { x: width * 0.6, y: height * 0.16, w: width * 0.36, h: height * 0.68 }
+    : { x: 20, y: height - 168, w: width - 40, h: 140 };
+  const cols = Math.floor(area.w / gap) + 1;
+  const rows = Math.floor(area.h / gap) + 1;
+  const first = dots.length === 0 && !calm;
+  dots = [];
+  for (let i = 0; i < cols * rows * 1.4; i += 1) {
+    const cell = i % (cols * rows);
+    const homeX = area.x + (cell % cols) * gap;
+    const homeY = area.y + Math.floor(cell / cols) * gap;
+    dots.push({
+      homeX, homeY,
+      x: first ? area.x + (Math.random() * 1.3 - 0.2) * area.w : homeX,
+      y: first ? area.y + (Math.random() * 1.3 - 0.15) * area.h : homeY,
+      vx: 0, vy: 0,
+      wait: first ? 30 + Math.random() * 70 : 0,
+      repeated: i >= cols * rows,
+      alpha: 1,
+      accent: (cell * 7) % 5 === 0,
+      radius: wide ? 5 : 4,
+    });
+  }
+  wake();
+}
+
+function tick() {
+  const { width, height } = canvas.getBoundingClientRect();
+  ctx.clearRect(0, 0, width, height);
+  let moving = false;
+  for (const dot of dots) {
+    if (dot.wait > 0) { dot.wait -= 1; moving = true; }
+    else {
+      dot.vx = (dot.vx + (dot.homeX - dot.x) * 0.012) * 0.86;
+      dot.vy = (dot.vy + (dot.homeY - dot.y) * 0.012) * 0.86;
+    }
+    if (pointer && !dot.wait) {
+      const dx = dot.x - pointer.x;
+      const dy = dot.y - pointer.y;
+      const distance = Math.hypot(dx, dy) || 1;
+      if (distance < 90) {
+        const push = (1 - distance / 90) * 2.2;
+        dot.vx += (dx / distance) * push;
+        dot.vy += (dy / distance) * push;
+      }
+    }
+    dot.x += dot.vx;
+    dot.y += dot.vy;
+    const away = Math.hypot(dot.homeX - dot.x, dot.homeY - dot.y);
+    if (dot.repeated && away < 6) dot.alpha = Math.max(0, dot.alpha - 0.06);
+    if (away > 0.2 || Math.abs(dot.vx) + Math.abs(dot.vy) > 0.05) moving = true;
+    if (dot.alpha > 0) {
+      ctx.globalAlpha = dot.alpha;
+      ctx.fillStyle = dot.accent ? '#34d1c6' : '#5f7a92';
+      ctx.beginPath();
+      ctx.arc(dot.x, dot.y, dot.radius, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+  dots = dots.filter((dot) => dot.alpha > 0);
+  frame = moving || pointer ? requestAnimationFrame(tick) : null;
+}
+function wake() { if (!frame) frame = requestAnimationFrame(tick); }
+
+if (!calm) {
+  $('#inicio').addEventListener('pointermove', (event) => {
+    const box = canvas.getBoundingClientRect();
+    pointer = { x: event.clientX - box.left, y: event.clientY - box.top };
+    wake();
+  });
+  ['pointerleave', 'pointercancel', 'pointerup'].forEach((name) =>
+    $('#inicio').addEventListener(name, () => { pointer = null; }));
+}
+let lastWidth = innerWidth;
+addEventListener('resize', () => {
+  if (innerWidth === lastWidth) return; // la barra del navegador móvil cambia solo el alto
+  lastWidth = innerWidth;
+  layoutDots();
+});
+layoutDots();
