@@ -8,8 +8,8 @@ const tr = (text) => text[lang];
 
 /** Ejecuta fn una sola vez, cuando el elemento entra en pantalla. */
 function onVisible(element, fn, threshold = 0.35) {
-  const observer = new IntersectionObserver(([entry]) => {
-    if (!entry.isIntersecting) return;
+  const observer = new IntersectionObserver((entries) => {
+    if (!entries.at(-1).isIntersecting) return;
     observer.disconnect();
     fn();
   }, { threshold });
@@ -527,8 +527,8 @@ if (calm) {
       dot.vy += (dy / distance) * push;
     });
   });
-  new IntersectionObserver(([entry]) => {
-    heroVisible = entry.isIntersecting;
+  new IntersectionObserver((entries) => {
+    heroVisible = entries.at(-1).isIntersecting; // el último aviso es el vigente
     if (heroVisible) wake();
     schedule();
   }).observe(canvas);
